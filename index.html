@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI Agent Workflow</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Fraunces:ital,wght@0,300;0,700;1,300&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="grain"></div>
+
+  <header>
+    <div class="logo">
+      <span class="logo-icon">⬡</span>
+      <span>AgentFlow</span>
+    </div>
+    <div class="header-badge">AI-Powered Intake</div>
+  </header>
+
+  <main>
+    <!-- INPUT PANEL -->
+    <section class="input-section">
+      <div class="section-label">01 — Submit Request</div>
+      <h1 class="headline">Intelligent<br /><em>Request Triage</em></h1>
+      <p class="subtext">Paste any business request — refunds, support issues, contracts, invoices — and the AI agent will classify, extract, validate, and recommend the next action.</p>
+
+      <div class="textarea-wrapper">
+        <textarea id="requestText" placeholder="Paste your request here…
+
+Example:
+Subject: Refund request for failed payment
+
+Hello Team,
+I am Priya Sharma from Acme Corp. We made a payment of INR 42,000 on 10-May-2026 for invoice INV-9081, but the transaction failed and the amount was still deducted from our bank account.
+
+Customer ID: CUST-7781
+Payment Reference: PAY-44291
+Contact Email: priya@acmecorp.com"></textarea>
+        <div class="char-count" id="charCount">0 characters</div>
+      </div>
+
+      <div class="action-row">
+        <button id="sampleBtn" class="btn-secondary">Load Sample</button>
+        <button id="submitBtn" class="btn-primary">
+          <span id="btnText">Run Workflow</span>
+          <span id="btnSpinner" class="spinner hidden"></span>
+        </button>
+      </div>
+
+      <div id="errorBox" class="error-box hidden"></div>
+    </section>
+
+    <!-- RESULTS PANEL -->
+    <section class="results-section hidden" id="resultsSection">
+      <div class="section-label">02 — Workflow Results</div>
+
+      <!-- Meta bar -->
+      <div class="meta-bar" id="metaBar"></div>
+
+      <!-- Cards grid -->
+      <div class="cards-grid">
+
+        <!-- Classification -->
+        <div class="card card--classification" id="cardClassification">
+          <div class="card-header">
+            <span class="card-icon">◈</span>
+            <span class="card-title">Classification</span>
+            <span class="badge-llm">LLM</span>
+          </div>
+          <div class="card-body" id="classificationBody"></div>
+        </div>
+
+        <!-- Extracted Info -->
+        <div class="card card--extraction" id="cardExtraction">
+          <div class="card-header">
+            <span class="card-icon">◎</span>
+            <span class="card-title">Extracted Information</span>
+            <span class="badge-llm">LLM</span>
+          </div>
+          <div class="card-body" id="extractionBody"></div>
+        </div>
+
+        <!-- Validation -->
+        <div class="card card--validation" id="cardValidation">
+          <div class="card-header">
+            <span class="card-icon">◇</span>
+            <span class="card-title">Validation</span>
+            <span class="badge-rule">Rule-Based</span>
+          </div>
+          <div class="card-body" id="validationBody"></div>
+        </div>
+
+        <!-- Risk -->
+        <div class="card card--risk" id="cardRisk">
+          <div class="card-header">
+            <span class="card-icon">◉</span>
+            <span class="card-title">Risk & Priority</span>
+            <span class="badge-rule">Rule-Based</span>
+          </div>
+          <div class="card-body" id="riskBody"></div>
+        </div>
+
+        <!-- Recommended Action -->
+        <div class="card card--action card--wide" id="cardAction">
+          <div class="card-header">
+            <span class="card-icon">▷</span>
+            <span class="card-title">Recommended Next Action</span>
+            <span class="badge-rule">Rule-Based</span>
+          </div>
+          <div class="card-body" id="actionBody"></div>
+        </div>
+
+        <!-- Workflow Trace -->
+        <div class="card card--trace card--wide" id="cardTrace">
+          <div class="card-header">
+            <span class="card-icon">≡</span>
+            <span class="card-title">Workflow Trace</span>
+          </div>
+          <div class="card-body" id="traceBody"></div>
+        </div>
+
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <span>AgentFlow — AI Intake Automation</span>
+    <span>Built with Claude + FastAPI</span>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
